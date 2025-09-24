@@ -1,0 +1,41 @@
+import pyodbc as bd
+
+def conectar() -> bool: # informará se conseguiu (True) ou não (False) conectar
+    global conexao
+    senha = gp.getpass("Digite a senha do seu banco de dados:")  # pede a senha
+    try:
+        conexao = bd.connect(driver="{SQL Server}",
+                            server="regulus.cotuca.unicamp.br",
+                            database="chico",
+                            uid="chico",
+                            pwd=f"{senha}")  # substitui variável senha 
+                                             # pela senha digitada
+        print("Conexão bem sucedida!")
+        return True
+    except:
+        print("Não foi possível conectar ao banco de dados")
+        return False
+
+def listar():
+    # cursor é um objeto que permite que nosso programa execute comandos
+    # de SQL lá no servidor remoto:
+    meuCursor = conexao.cursor()  # objeto de manipulação de dados
+    # busca no BD os registros de departamentos
+    try: 
+        result = meuCursor.execute(
+                    'SELECT numdepto, NOMEDEPTO, GERENTE_NUMSEGSOCIAL, GERENTE_DATAINICIAL '+\
+                    ' FROM EMPRESA.DEPARTAMENTO ')   
+        registros = result.fetchall()
+    except:
+        print("Erro na busca dos dados\n")
+    print("Num. Nome       Gerente    Data Inicial")
+    print(registros)
+    for depto in registros:
+        print(f"{depto[0]}   {depto[1]}    {depto[2]}    {depto[3]}")
+        
+    input("Tecle [enter] para terminar:")
+
+if __name__ == "__main__":
+    if conectar() :
+        seletor()
+        conexao.close()

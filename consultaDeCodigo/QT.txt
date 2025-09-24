@@ -1,0 +1,210 @@
+
+#Importamos os módulos abaixo do pyside6
+import sys
+from PySide6.QtCore import QtMsgType
+from PySide6.QtWidgets import QApplication, QMainWindow, QStatusBar
+
+#Importamos a classe gerada pelo qt designer
+from FrmProj2_ui import Ui_FrmProj2
+
+#Importamos a classe matemática que usaremos para as operações e o filedialog que usaremos para abertura de arquivos
+from mat import Matematica
+from classificar import Classificar
+from tkinter import filedialog
+
+#Criamos a classe construtora
+class FormPrincipal(QMainWindow, Ui_FrmProj2):
+    def __init__(self):
+        self.ArquivoAberto = False   # definimos variáveis
+        
+        super().__init__()    #Herda o init das classes ancestrais
+        self.setupUi(self)
+        self.statusBar = QStatusBar()   #configura a status bar
+        self.setStatusBar(self.statusBar)   
+      
+        self.btnAbrirArquivoEst.clicked.connect(self.AbrirArquivo)  # conecta as ações feitas pelo usuário em métodos
+        self.abas.currentChanged.connect(self.mudarTab)
+        self.btnCalcularEst.clicked.connect(self.CalcularEstatisticas)
+        self.btnCalcularCat.clicked.connect(self.CalcularCatalan)
+        self.btnCalcularBrun.clicked.connect(self.CalcularBrun)
+        self.btnCalcularMDC.clicked.connect(self.mdc)
+        self.btnClassificarClasses.clicked.connect(self.ClasseNum)
+        self.btnAbrirArquivoRaiz.clicked.connect(self.AbrirArquivo)
+        self.btnCalcularRaiz.clicked.connect(self.calcularRaizes)   
+        
+        self.show()  # Mostra a interfáce gráfica
+        
+    def toString(self, vetor, TamanhoLogico):  # Transforma vetor em string organizada
+        saida = ""
+        for indice in range(TamanhoLogico):
+            saida+= str(vetor[indice]) + "\n"  # Deixa cada indice do vetor em uma linha
+        return saida  # Retorna a string
+        
+    def AbrirArquivo(self):
+        
+        if self.ArquivoAberto:  # Se o usuário tentar abrir arquivo e ele já estiver aberto, reseta os valores do arquivo antigo
+            self.ValoresEst.clear()
+            self.PesosEst.clear()
+            self.Valores = [0] * 20
+            self.Pesos = [0] * 20
+
+        tiposArquivo = (("Arquivo de texto", '*.TXT'),
+                        ("Arquivo de dados", '*.DAT'),
+                        ("Outro arquivo", '*.*')
+        )
+        nomeArquivo = filedialog.askopenfilename(title="nome do arquivo",
+                                                initialdir=".",
+                                                filetypes=tiposArquivo)
+        
+        if nomeArquivo != None:  # Se o arquivo foi escolhido
+            self.ArquivoAberto = True  # declara que o arquivo foi aberto
+            self.ArquivoEntrada = open(nomeArquivo, "r")  # Abre arquivo
+    
+            if self.abas.currentIndex() == 0:  # Se estiver na aba de Estatísticas
+                global linhas
+                # Mapeamento dos valores
+                tamValor = 4
+                
+                iniValor = 0
+                fimValor = tamValor -1
+                iniPeso = fimValor + 2
+                
+                linha = "-"
+                linhas = 0  # Tamanho lógico dos vetores
+                self.Valores = [0] * 20 # Cria vetor
+                self.Pesos = [0] * 20
+                while linha != "":  # Enquanto ainda tiver dados para serem lidos
+                    
+                    linha = self.ArquivoEntrada.readline()  # Le uma linha
+                    if linha != "":  # Se a linha não for vazia
+                        self.Valores[linhas] = float(linha[iniValor:fimValor+1])  # Atribui os dados às variáveis
+                        self.Pesos[linhas] = int(linha[iniPeso:])
+                        linhas += 1
+                        
+                        if linhas % 20 == 0: # Caso o tamanho físico do vetor seja ultrapassado
+                            for i in range(0, 20):
+                                self.Valores += [0]  # Adiciona mais 20 no tamanho físico
+                                self.Pesos += [0]
+                            
+                self.ValoresEst.insertItem(1, self.toString(self.Valores, linhas)) # Insere na lista os vetores formatados
+                self.PesosEst.insertItem(1, self.toString(self.Pesos, linhas))
+
+            if self.abas.currentIndex() == 3:
+                self.valores = []
+                self.raizes = []
+            
+                linha = "0"
+                while linha != "":
+                    linha = self.ArquivoEntrada.readline()
+                    if linha != "":
+                        self.valores.append(float(linha))
+                
+    
+                meuMat = Matematica(0,0,0,0)
+                
+                self.ValoresRaiz.clear()
+                
+                for i in range(0,len(self.valores)):
+                    self.raizes.append(meuMat.raiz(self.valores[i])) 
+                
+                for i in range(0,len(self.valores)):
+                    self.ValoresRaiz.addItem(f"{self.valores[i]}")
+                    self.ValoresRaiz.addItem("")
+
+            
+    def mudarTab(self):
+        if self.ArquivoAberto: # Se o arquivo estiver aberto e mudar de tab ele se fecha
+            self.ArquivoEntrada.close()
+            self.ArquivoAberto = False
+        
+    def CalcularEstatisticas(self):  
+        meuMat = Matematica(self.Valores, self.Pesos, linhas,0) # Instanciação da classe mat que passa o seu init por parâmetro
+        meuMat.RMQ()  # Chama método na classe mat para resolver as operações
+        meuMat.MediaAritimetica()
+        meuMat.MediaPonderada()
+        meuMat.MediaGeometrica()
+        meuMat.MediaHarmonica()
+        
+        self.RMQ.setText(f"{meuMat.resultRMQ:.4f}") # Insere o resultado no line edit
+        self.MArit.setText(f"{meuMat.MediaAri:4f}")
+        self.MPond.setText(f"{meuMat.MediaPon:4f}")
+        self.MGeo.setText(f"{meuMat.MediaGeo:4f}")
+        self.MHar.setText(f"{meuMat.MediaHar:4f}")
+
+    def CalcularCatalan(self):
+        meuMat = Matematica(0, 0, 0, self.qtosTermosCat.value())
+        meuMat.Catalan()
+        self.ConstCat.setText(f"{meuMat.Cat}")
+
+    def CalcularBrun(self):
+        meuMat = Matematica(0, 0, 0, self.qtosTermosBrun.value())
+        meuMat.PrimosGemeos()
+        meuMat.Brun()
+        self.ConstBrun.setText(f"{meuMat.ConsBrun}")
+        
+    def mdc(self):
+        Valor1 = self.PriValorMDC.value()
+        Valor2 = self.SegValorMDC.value()
+        
+        Resultado = Classificar.mdc(int(Valor1), int(Valor2))
+        
+        self.MDC.setText(f"{Resultado}")
+
+    def ClasseNum(self):
+        qtosNumeros = self.qtosNumClasses.value()
+        
+        minhaClass = Classificar()
+        
+        perfeitos = []
+        quasePerfeitos = []
+        deficientes = []
+        abundantes = []
+            
+        for i in range(1,qtosNumeros+1):
+            if minhaClass.ehPerfeito(i):
+                perfeitos.append(i)
+            if minhaClass.ehQuasePerfeito(i):
+                quasePerfeitos.append(i)
+            if minhaClass.ehDeficiente(i):
+                deficientes.append(i)
+            if minhaClass.ehabundante(i):
+                abundantes.append(i)
+                
+        mensagens = []
+    
+        mensagens.append("NÚMEROS PERFEITOS: " )
+        mensagens.append("")
+        mensagens.append(str(perfeitos))  
+        mensagens.append("")
+        mensagens.append("-"*90)
+        mensagens.append("NÚMEROS QUASE PERFEITOS: " )
+        mensagens.append("")
+        mensagens.append(str(quasePerfeitos))  
+        mensagens.append("")
+        mensagens.append("-"*90)
+        mensagens.append("NÚMEROS DEFICIENTES: " )
+        mensagens.append("")
+        mensagens.append(str(deficientes))  
+        mensagens.append("")
+        mensagens.append("-"*90)
+        mensagens.append("NÚMEROS ABUNDANTES: " )
+        mensagens.append("")
+        mensagens.append(str(abundantes)) 
+        mensagens.append("") 
+
+        texto = "\n".join(mensagens) 
+        self.ResultadosClasses.setText(texto)
+        
+    
+                
+    def calcularRaizes(self):
+        self.Raizes.clear()
+        for i in range(0,len(self.valores)):
+                self.Raizes.addItem(f"{self.raizes[i]}")
+                self.Raizes.addItem("")
+
+if __name__ == "__main__": 
+    aplicacao = QApplication(sys.argv) # Passa linhas de comando de configurações para o QT
+    
+    janela = FormPrincipal()  # Cria janela
+    aplicacao.exec()  # Executa a aplicação

@@ -1,0 +1,990 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>formManutencao</class>
+ <widget class="QMainWindow" name="formManutencao">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1003</width>
+    <height>553</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Manutenção da Lanchonete</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QTabWidget" name="abas">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>1001</width>
+      <height>441</height>
+     </rect>
+    </property>
+    <property name="accessibleName">
+     <string/>
+    </property>
+    <property name="currentIndex">
+     <number>0</number>
+    </property>
+    <widget class="QWidget" name="tab_2">
+     <attribute name="title">
+      <string>Registrar Estoque</string>
+     </attribute>
+     <widget class="QLabel" name="label">
+      <property name="geometry">
+       <rect>
+        <x>32</x>
+        <y>31</y>
+        <width>97</width>
+        <height>18</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>11</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>ID do Produto:</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_2">
+      <property name="geometry">
+       <rect>
+        <x>32</x>
+        <y>109</y>
+        <width>117</width>
+        <height>18</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>11</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>Preço do Produto:</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_3">
+      <property name="geometry">
+       <rect>
+        <x>32</x>
+        <y>57</y>
+        <width>120</width>
+        <height>18</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>11</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>Nome do Produto:</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_4">
+      <property name="geometry">
+       <rect>
+        <x>32</x>
+        <y>83</y>
+        <width>162</width>
+        <height>18</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>11</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>Quantidade em Estoque:</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_5">
+      <property name="geometry">
+       <rect>
+        <x>32</x>
+        <y>165</y>
+        <width>143</width>
+        <height>18</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>11</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>Descrição do Produto:</string>
+      </property>
+     </widget>
+     <widget class="QSpinBox" name="spnIDproduto">
+      <property name="geometry">
+       <rect>
+        <x>200</x>
+        <y>31</y>
+        <width>51</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="readOnly">
+       <bool>true</bool>
+      </property>
+      <property name="maximum">
+       <number>999999</number>
+      </property>
+     </widget>
+     <widget class="QSpinBox" name="SpnQuantidadeProd">
+      <property name="geometry">
+       <rect>
+        <x>200</x>
+        <y>83</y>
+        <width>51</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="readOnly">
+       <bool>true</bool>
+      </property>
+      <property name="maximum">
+       <number>999999</number>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="edNomeProd">
+      <property name="geometry">
+       <rect>
+        <x>200</x>
+        <y>57</y>
+        <width>211</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="maxLength">
+       <number>100</number>
+      </property>
+      <property name="readOnly">
+       <bool>true</bool>
+      </property>
+     </widget>
+     <widget class="QDoubleSpinBox" name="doublePrecoProduto">
+      <property name="geometry">
+       <rect>
+        <x>200</x>
+        <y>109</y>
+        <width>53</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="readOnly">
+       <bool>true</bool>
+      </property>
+      <property name="maximum">
+       <double>999.000000000000000</double>
+      </property>
+     </widget>
+     <widget class="QTextEdit" name="edDescricaoProduto">
+      <property name="geometry">
+       <rect>
+        <x>210</x>
+        <y>150</y>
+        <width>591</width>
+        <height>51</height>
+       </rect>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab_5">
+     <attribute name="title">
+      <string>Registro de Estoque</string>
+     </attribute>
+     <widget class="QTableWidget" name="grdRegistroProduto">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>50</y>
+        <width>931</width>
+        <height>311</height>
+       </rect>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Sunken</enum>
+      </property>
+      <property name="columnCount">
+       <number>5</number>
+      </property>
+      <column>
+       <property name="text">
+        <string>ID </string>
+       </property>
+       <property name="background">
+        <color>
+         <red>255</red>
+         <green>255</green>
+         <blue>0</blue>
+        </color>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Nome</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Quantidade em estoque</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Preço </string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Descrição </string>
+       </property>
+      </column>
+     </widget>
+     <widget class="QLabel" name="labelRegistroProds">
+      <property name="geometry">
+       <rect>
+        <x>400</x>
+        <y>20</y>
+        <width>181</width>
+        <height>18</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>11</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>REGISTRO DE PRODUTOS</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab_3">
+     <attribute name="title">
+      <string>Registro de Vendas</string>
+     </attribute>
+     <widget class="QTableWidget" name="grdRegistroVenda">
+      <property name="geometry">
+       <rect>
+        <x>130</x>
+        <y>50</y>
+        <width>731</width>
+        <height>351</height>
+       </rect>
+      </property>
+      <column>
+       <property name="text">
+        <string>ID Venda</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Valor da Venda</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Forma de Pagamento</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>ID Vendedor</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Nome do Vendedor</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>ID Cliente</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Nome do Cliente</string>
+       </property>
+      </column>
+     </widget>
+     <widget class="QLabel" name="labelRegisVendas">
+      <property name="geometry">
+       <rect>
+        <x>420</x>
+        <y>20</y>
+        <width>161</width>
+        <height>18</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>11</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>REGISTRO DE VENDAS</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab_6">
+     <attribute name="title">
+      <string>Registrar Funcionários</string>
+     </attribute>
+     <widget class="QLabel" name="label_6">
+      <property name="geometry">
+       <rect>
+        <x>31</x>
+        <y>29</y>
+        <width>119</width>
+        <height>18</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>11</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>ID do Funcionário:</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_7">
+      <property name="geometry">
+       <rect>
+        <x>31</x>
+        <y>107</y>
+        <width>121</width>
+        <height>18</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>11</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>Carga de Trabalho</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_8">
+      <property name="geometry">
+       <rect>
+        <x>31</x>
+        <y>159</y>
+        <width>19</width>
+        <height>18</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>11</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>RG</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_9">
+      <property name="geometry">
+       <rect>
+        <x>31</x>
+        <y>81</y>
+        <width>47</width>
+        <height>18</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>11</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>Função</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="edNomeFuncionario">
+      <property name="geometry">
+       <rect>
+        <x>160</x>
+        <y>55</y>
+        <width>191</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="maxLength">
+       <number>80</number>
+      </property>
+      <property name="readOnly">
+       <bool>true</bool>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_10">
+      <property name="geometry">
+       <rect>
+        <x>31</x>
+        <y>133</y>
+        <width>25</width>
+        <height>18</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>11</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>CPF</string>
+      </property>
+     </widget>
+     <widget class="QSpinBox" name="spnIDfuncionario">
+      <property name="geometry">
+       <rect>
+        <x>160</x>
+        <y>29</y>
+        <width>37</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="readOnly">
+       <bool>true</bool>
+      </property>
+      <property name="maximum">
+       <number>999999</number>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="edFuncao">
+      <property name="geometry">
+       <rect>
+        <x>160</x>
+        <y>81</y>
+        <width>191</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="maxLength">
+       <number>40</number>
+      </property>
+      <property name="readOnly">
+       <bool>true</bool>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_11">
+      <property name="geometry">
+       <rect>
+        <x>31</x>
+        <y>185</y>
+        <width>40</width>
+        <height>18</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>11</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>Senha</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_12">
+      <property name="geometry">
+       <rect>
+        <x>31</x>
+        <y>55</y>
+        <width>51</width>
+        <height>18</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>11</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>Nome</string>
+      </property>
+     </widget>
+     <widget class="QSpinBox" name="spnCargaDeTrabalho">
+      <property name="geometry">
+       <rect>
+        <x>158</x>
+        <y>107</y>
+        <width>37</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="readOnly">
+       <bool>true</bool>
+      </property>
+      <property name="maximum">
+       <number>24</number>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="edCPFFuncionario">
+      <property name="geometry">
+       <rect>
+        <x>160</x>
+        <y>133</y>
+        <width>133</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="maxLength">
+       <number>11</number>
+      </property>
+      <property name="readOnly">
+       <bool>true</bool>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="edRGFuncionario">
+      <property name="geometry">
+       <rect>
+        <x>160</x>
+        <y>159</y>
+        <width>133</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="maxLength">
+       <number>12</number>
+      </property>
+      <property name="readOnly">
+       <bool>true</bool>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="edSenhaFuncionario">
+      <property name="geometry">
+       <rect>
+        <x>160</x>
+        <y>185</y>
+        <width>133</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="maxLength">
+       <number>30</number>
+      </property>
+      <property name="readOnly">
+       <bool>true</bool>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab_4">
+     <attribute name="title">
+      <string>Registro de Funcionários</string>
+     </attribute>
+     <widget class="QLabel" name="labelRegistroFunc">
+      <property name="geometry">
+       <rect>
+        <x>400</x>
+        <y>20</y>
+        <width>211</width>
+        <height>18</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>11</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>REGISTRO DE FUNCIONÁRIOS</string>
+      </property>
+     </widget>
+     <widget class="QTableWidget" name="grdRegisDeFuncionario">
+      <property name="geometry">
+       <rect>
+        <x>160</x>
+        <y>50</y>
+        <width>661</width>
+        <height>351</height>
+       </rect>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Sunken</enum>
+      </property>
+      <column>
+       <property name="text">
+        <string>ID</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Nome</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Função</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>RG</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>CPF</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Senha</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Carga de trabalho</string>
+       </property>
+      </column>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="RegistrarClientes">
+     <attribute name="title">
+      <string>Registrar Clientes</string>
+     </attribute>
+     <widget class="QSpinBox" name="spnIDcliente">
+      <property name="geometry">
+       <rect>
+        <x>200</x>
+        <y>40</y>
+        <width>61</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="readOnly">
+       <bool>true</bool>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_13">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>80</y>
+        <width>49</width>
+        <height>16</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>11</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>Nome:</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_14">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>116</y>
+        <width>81</width>
+        <height>16</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>11</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>Telefone:</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_15">
+      <property name="geometry">
+       <rect>
+        <x>39</x>
+        <y>150</y>
+        <width>61</width>
+        <height>16</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>11</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>CPF:</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_16">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>40</y>
+        <width>151</width>
+        <height>16</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>11</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>ID do cliente</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="edNomeCliente">
+      <property name="geometry">
+       <rect>
+        <x>200</x>
+        <y>80</y>
+        <width>191</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="maxLength">
+       <number>80</number>
+      </property>
+      <property name="readOnly">
+       <bool>true</bool>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="edTelefoneCliente">
+      <property name="geometry">
+       <rect>
+        <x>200</x>
+        <y>114</y>
+        <width>191</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="maxLength">
+       <number>16</number>
+      </property>
+      <property name="readOnly">
+       <bool>true</bool>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="edCPFCliente">
+      <property name="geometry">
+       <rect>
+        <x>200</x>
+        <y>150</y>
+        <width>191</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="maxLength">
+       <number>14</number>
+      </property>
+      <property name="readOnly">
+       <bool>true</bool>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab">
+     <attribute name="title">
+      <string>Registro de Clientes</string>
+     </attribute>
+     <widget class="QLabel" name="labelRegisDeClientes">
+      <property name="geometry">
+       <rect>
+        <x>410</x>
+        <y>20</y>
+        <width>171</width>
+        <height>18</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>11</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>REGISTRO DE CLIENTES</string>
+      </property>
+     </widget>
+     <widget class="QTableWidget" name="grdRegisDeClientes">
+      <property name="geometry">
+       <rect>
+        <x>290</x>
+        <y>50</y>
+        <width>421</width>
+        <height>351</height>
+       </rect>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Sunken</enum>
+      </property>
+      <column>
+       <property name="text">
+        <string>ID</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Nome</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Telefone</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>CPF</string>
+       </property>
+      </column>
+     </widget>
+    </widget>
+   </widget>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <widget class="QToolBar" name="toolBar">
+   <property name="windowTitle">
+    <string>toolBar</string>
+   </property>
+   <property name="styleSheet">
+    <string notr="true"/>
+   </property>
+   <property name="toolButtonStyle">
+    <enum>Qt::ToolButtonTextUnderIcon</enum>
+   </property>
+   <attribute name="toolBarArea">
+    <enum>TopToolBarArea</enum>
+   </attribute>
+   <attribute name="toolBarBreak">
+    <bool>false</bool>
+   </attribute>
+   <addaction name="actionInicio"/>
+   <addaction name="actionAnterior"/>
+   <addaction name="actionProximo"/>
+   <addaction name="actionFim"/>
+   <addaction name="separator"/>
+   <addaction name="actionAdicionar"/>
+   <addaction name="separator"/>
+   <addaction name="actionExcluir"/>
+   <addaction name="separator"/>
+   <addaction name="actionEditar"/>
+   <addaction name="separator"/>
+   <addaction name="actionCancelar"/>
+   <addaction name="separator"/>
+   <addaction name="actionSalvar"/>
+   <addaction name="separator"/>
+   <addaction name="actionSair"/>
+  </widget>
+  <action name="actionAdicionar">
+   <property name="icon">
+    <iconset resource="recursos.qrc">
+     <normaloff>:/icones/Imgs/Add.bmp</normaloff>:/icones/Imgs/Add.bmp</iconset>
+   </property>
+   <property name="text">
+    <string>&amp;Adicionar</string>
+   </property>
+   <property name="toolTip">
+    <string>Adicionar Registro</string>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>8</pointsize>
+    </font>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+A</string>
+   </property>
+  </action>
+  <action name="actionExcluir">
+   <property name="icon">
+    <iconset resource="recursos.qrc">
+     <normaloff>:/icones/Imgs/Minus.bmp</normaloff>:/icones/Imgs/Minus.bmp</iconset>
+   </property>
+   <property name="text">
+    <string>Excluir</string>
+   </property>
+  </action>
+  <action name="actionSair">
+   <property name="icon">
+    <iconset resource="recursos.qrc">
+     <normaloff>:/icones/Imgs/CLOSE1.BMP</normaloff>:/icones/Imgs/CLOSE1.BMP</iconset>
+   </property>
+   <property name="text">
+    <string>Sair</string>
+   </property>
+  </action>
+  <action name="actionSalvar">
+   <property name="icon">
+    <iconset resource="recursos.qrc">
+     <normaloff>:/icones/Imgs/Save.bmp</normaloff>:/icones/Imgs/Save.bmp</iconset>
+   </property>
+   <property name="text">
+    <string>Salvar</string>
+   </property>
+  </action>
+  <action name="actionCancelar">
+   <property name="icon">
+    <iconset resource="recursos.qrc">
+     <normaloff>:/icones/Imgs/UNDO.BMP</normaloff>:/icones/Imgs/UNDO.BMP</iconset>
+   </property>
+   <property name="text">
+    <string>Cancelar</string>
+   </property>
+  </action>
+  <action name="actionInicio">
+   <property name="icon">
+    <iconset resource="recursos.qrc">
+     <normaloff>:/icones/Imgs/first.bmp</normaloff>:/icones/Imgs/first.bmp</iconset>
+   </property>
+   <property name="text">
+    <string>Inicio</string>
+   </property>
+  </action>
+  <action name="actionAnterior">
+   <property name="icon">
+    <iconset resource="recursos.qrc">
+     <normaloff>:/icones/Imgs/prior.bmp</normaloff>:/icones/Imgs/prior.bmp</iconset>
+   </property>
+   <property name="text">
+    <string>Anterior</string>
+   </property>
+  </action>
+  <action name="actionProximo">
+   <property name="icon">
+    <iconset resource="recursos.qrc">
+     <normaloff>:/icones/Imgs/next.bmp</normaloff>:/icones/Imgs/next.bmp</iconset>
+   </property>
+   <property name="text">
+    <string>Proximo</string>
+   </property>
+  </action>
+  <action name="actionFim">
+   <property name="icon">
+    <iconset resource="recursos.qrc">
+     <normaloff>:/icones/Imgs/last.bmp</normaloff>:/icones/Imgs/last.bmp</iconset>
+   </property>
+   <property name="text">
+    <string>Fim</string>
+   </property>
+  </action>
+  <action name="actionEditar">
+   <property name="icon">
+    <iconset resource="recursos.qrc">
+     <normaloff>:/icones/Imgs/COPY.BMP</normaloff>:/icones/Imgs/COPY.BMP</iconset>
+   </property>
+   <property name="text">
+    <string>Editar</string>
+   </property>
+  </action>
+ </widget>
+ <resources>
+  <include location="recursos.qrc"/>
+ </resources>
+ <connections/>
+</ui>

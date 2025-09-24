@@ -1,0 +1,22 @@
+<RCC>
+  <qresource prefix="icones">
+    <file>Imgs/abort.bmp</file>
+    <file>Imgs/about.bmp</file>
+    <file>Imgs/Add.bmp</file>
+    <file>Imgs/CLOSE1.BMP</file>
+    <file>Imgs/COPY.BMP</file>
+    <file>Imgs/FIND.BMP</file>
+    <file>Imgs/first.bmp</file>
+    <file>Imgs/last.bmp</file>
+    <file>Imgs/Minus.bmp</file>
+    <file>Imgs/next.bmp</file>
+    <file>Imgs/Oeil2.bmp</file>
+    <file>Imgs/PRINTER5.BMP</file>
+    <file>Imgs/prior.bmp</file>
+    <file>Imgs/REDO.BMP</file>
+    <file>Imgs/Save.bmp</file>
+    <file>Imgs/UNDO.BMP</file>
+    <file>Imgs/WINNEXT.BMP</file>
+    <file>Imgs/WINPREV.BMP</file>
+  </qresource>
+</RCC>
